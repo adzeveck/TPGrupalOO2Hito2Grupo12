@@ -14,6 +14,7 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.config.Customizer;
 
 import com.unla.epicentrogourmet.services.implementation.UserService;
 
@@ -44,7 +45,8 @@ public class SecurityConfiguration {
 					auth.requestMatchers("/responsable/**").hasRole("RESPONSABLE");
 					auth.requestMatchers("/empleado/**").hasRole("EMPLEADO");
 					auth.requestMatchers( "/css/*","/img/*","/js/*",
-							"/swagger-ui/*", "/swagger-ui.html", "/v3/api-docs/**", "/v3/api-docs.yaml").permitAll();
+							"/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**", "/v3/api-docs.yaml").permitAll();
+					auth.requestMatchers("/api/v1/responsable/**").hasRole("RESPONSABLE");
 					auth.anyRequest().authenticated();
 				})
 				.formLogin(login -> {
@@ -64,6 +66,7 @@ public class SecurityConfiguration {
 					logout.logoutSuccessUrl("/login?logout");
 					logout.permitAll();
 				})
+				.httpBasic(Customizer.withDefaults())
 				.build();
 	}
 
