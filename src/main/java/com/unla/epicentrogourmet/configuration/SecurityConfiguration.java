@@ -43,6 +43,7 @@ public class SecurityConfiguration {
 					auth.requestMatchers("/admin/**").hasRole("ADMIN");
 					auth.requestMatchers("/responsable/**").hasRole("RESPONSABLE");
 					auth.requestMatchers("/empleado/**").hasRole("EMPLEADO");
+					auth.requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**", "/v3/api-docs.yaml").permitAll();
 					auth.anyRequest().authenticated();
 				})
 				.formLogin(login -> {
