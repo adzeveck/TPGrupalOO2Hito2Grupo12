@@ -149,8 +149,8 @@ Los errores vuelven como JSON con `campo` y `mensaje`.
 
 | Endpoint | Controlador | Qué hace | Responsable | Pull Request |
 |---|---|---|---|---|
-| `POST /api/v1/empleado/pedidos` | `PedidoRestController` | Registra un pedido con la fecha de hoy en la unidad del cajero autenticado. El cuerpo lleva `items` con `platoId` y `cantidad` (1 a 999); el total sale de los precios de la base | Agustín Dzevecka | PENDIENTE |
-| `GET /api/v1/empleado/pedidos` | `PedidoRestController` | Busca los pedidos de la unidad del cajero, del más nuevo al más viejo. Filtros: `desde`, `hasta` y `platoId` (opcionales y combinables), con `pagina` y `tamanio` | Agustín Dzevecka | PENDIENTE |
+| `POST /api/v1/empleado/pedidos` | `PedidoRestController` | Registra un pedido con la fecha de hoy en la unidad del cajero autenticado. El cuerpo lleva `items` con `platoId` y `cantidad` (1 a 999); el total sale de los precios de la base | Agustín Dzevecka | [#42](https://github.com/adzeveck/TPGrupalOO2Hito2Grupo12/pull/42) |
+| `GET /api/v1/empleado/pedidos` | `PedidoRestController` | Busca los pedidos de la unidad del cajero, del más nuevo al más viejo. Filtros: `desde`, `hasta` y `platoId` (opcionales y combinables), con `pagina` y `tamanio` | Agustín Dzevecka | [#42](https://github.com/adzeveck/TPGrupalOO2Hito2Grupo12/pull/42) |
 
 Para probar los pedidos, usar `cajero8@epicentro.com` (contraseña `1234`): su unidad, Mariscos del Mar, está en el
 Festival del Verano (01/12/2026 al 20/12/2026). Platos de esa unidad: 26 (Rabas), 27 (Paella) y 28 (Cazuela de mariscos).
