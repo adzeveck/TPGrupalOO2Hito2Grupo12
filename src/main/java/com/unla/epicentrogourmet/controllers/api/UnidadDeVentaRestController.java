@@ -22,6 +22,7 @@ import com.unla.epicentrogourmet.services.IUnidadDeVentaService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -37,6 +38,36 @@ import jakarta.validation.Valid;
 public class UnidadDeVentaRestController {
 
     private final IUnidadDeVentaService unidadDeVentaService;
+
+    // Ejemplos del body para Swagger (festival 3 = Verano, el único que no terminó).
+    // Son text blocks de Java 17: constantes, así que se pueden usar dentro de una anotación
+    private static final String EJEMPLO_PUESTO = """
+            {
+              "tipoUnidad": "PUESTO_DESARMABLE",
+              "festivalId": 3,
+              "nombreComercial": "Arepas Venezolanas",
+              "codigo": "PD00000010",
+              "superficie": 8,
+              "cantCarpas": 2,
+              "tiempoMontaje": 30,
+              "username": "responsable10@epicentro.com",
+              "password": "12345678",
+              "confirmarPassword": "12345678"
+            }""";
+
+    private static final String EJEMPLO_FOOD_TRUCK = """
+            {
+              "tipoUnidad": "FOOD_TRUCK",
+              "festivalId": 3,
+              "nombreComercial": "Pizza Móvil",
+              "codigo": "FT00000010",
+              "superficie": 12.5,
+              "patente": "AG444DD",
+              "requiereElectricidad": true,
+              "username": "responsable11@epicentro.com",
+              "password": "12345678",
+              "confirmarPassword": "12345678"
+            }""";
 
     public UnidadDeVentaRestController(IUnidadDeVentaService unidadDeVentaService) {
         this.unidadDeVentaService = unidadDeVentaService;
@@ -55,7 +86,16 @@ public class UnidadDeVentaRestController {
             @ApiResponse(responseCode = "401", description = "Falta autenticarse", content = @Content),
             @ApiResponse(responseCode = "403", description = "El usuario no es administrador", content = @Content)
     })
-    public ResponseEntity<UnidadRespuestaDTO> registrar(@Valid @RequestBody RegistroUnidadDTO registro) {
+    public ResponseEntity<UnidadRespuestaDTO> registrar(
+            @io.swagger.v3.oas.annotations.parameters.RequestBody(
+                    description = "Datos de la unidad y de su responsable. Elegí un ejemplo en el desplegable",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = RegistroUnidadDTO.class),
+                            examples = {
+                                    @ExampleObject(name = "Puesto desarmable", value = EJEMPLO_PUESTO),
+                                    @ExampleObject(name = "Food truck", value = EJEMPLO_FOOD_TRUCK)
+                            }))
+            @Valid @RequestBody RegistroUnidadDTO registro) {
         UnidadDeVenta creada = unidadDeVentaService.registrar(registro);
         return ResponseEntity.status(HttpStatus.CREATED).body(UnidadRespuestaDTO.de(creada));
     }
