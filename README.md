@@ -151,7 +151,6 @@ Los errores vuelven como JSON con `campo` y `mensaje`.
 |---|---|---|---|---|
 | `POST /api/v1/empleado/pedidos` | `PedidoRestController` | Registra un pedido con la fecha de hoy en la unidad del cajero autenticado. El cuerpo lleva `items` con `platoId` y `cantidad` (1 a 999); el total sale de los precios de la base | Agustín Dzevecka | [#42](https://github.com/adzeveck/TPGrupalOO2Hito2Grupo12/pull/42) |
 | `GET /api/v1/empleado/pedidos` | `PedidoRestController` | Busca los pedidos de la unidad del cajero, del más nuevo al más viejo. Filtros: `desde`, `hasta` y `platoId` (opcionales y combinables), con `pagina` y `tamanio` | Agustín Dzevecka | [#42](https://github.com/adzeveck/TPGrupalOO2Hito2Grupo12/pull/42) |
-
 | `POST /api/v1/responsable/liquidaciones/cierres` | `LiquidacionRestController` | Cierra la liquidación del personal activo de la unidad del responsable autenticado. El cuerpo lleva `periodo` (`QUINCENA`, `MES` o `HASTA_HOY`); cada empleado se liquida por el tramo que tenga pendiente | Nahuel Palucito | [#44](https://github.com/adzeveck/TPGrupalOO2Hito2Grupo12/pull/44) |
 | `GET /api/v1/responsable/liquidaciones` | `LiquidacionRestController` | Busca las liquidaciones cerradas de la unidad del responsable, de la más nueva a la más vieja. Filtros: `empleadoId`, `desde`, `hasta` (día de cierre) y `puesto` (opcionales y combinables), con `pagina` y `tamanio` | Nahuel Palucito | [#44](https://github.com/adzeveck/TPGrupalOO2Hito2Grupo12/pull/44) |
 
