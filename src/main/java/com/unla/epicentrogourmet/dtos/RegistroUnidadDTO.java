@@ -2,6 +2,7 @@ package com.unla.epicentrogourmet.dtos;
 
 import java.math.BigDecimal;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.unla.epicentrogourmet.enums.TipoUnidad;
 
 import jakarta.validation.constraints.AssertTrue;
@@ -74,16 +75,20 @@ public class RegistroUnidadDTO {
     private String confirmarPassword;
 
     // ---- Validaciones que cruzan más de un campo
+    // @JsonIgnore: no son datos, son chequeos; así no aparecen en el JSON ni en Swagger
+    @JsonIgnore
     @AssertTrue(message = "Las contraseñas no coinciden")
     public boolean isPasswordsCoinciden() {
         return password == null || password.equals(confirmarPassword);
     }
 
+    @JsonIgnore
     @AssertTrue(message = "La patente es obligatoria para un food truck")
     public boolean isPatenteCompleta() {
         return tipoUnidad != TipoUnidad.FOOD_TRUCK || (patente != null && !patente.isBlank());
     }
 
+    @JsonIgnore
     @AssertTrue(message = "Las carpas y el tiempo de montaje son obligatorios para un puesto desarmable")
     public boolean isDatosPuestoCompletos() {
         return tipoUnidad != TipoUnidad.PUESTO_DESARMABLE || (cantCarpas != null && tiempoMontaje != null);
