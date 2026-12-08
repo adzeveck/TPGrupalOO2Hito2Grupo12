@@ -2,7 +2,9 @@ package com.unla.epicentrogourmet.services.implementation;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
+import com.unla.epicentrogourmet.dtos.api.UnidadRespuestaDTO;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -73,7 +75,6 @@ public class UnidadDeVentaService implements IUnidadDeVentaService {
         unidad.setNombreComercial(dto.getNombreComercial().trim());
         unidad.setSuperficie(dto.getSuperficie());
         unidad.setResponsable(responsable);
-
         // La FK festival_id la escribe UnidadDeVenta.festival: la unidad apunta a su festival
         // y se guarda con su propio repositorio (es nueva, así que save() hace persist)
         unidad.setFestival(festival);
@@ -107,4 +108,25 @@ public class UnidadDeVentaService implements IUnidadDeVentaService {
         puesto.setTiempoMontaje(dto.getTiempoMontaje());
         return puesto;
     }
+
+
+    // Búsqueda para la API del admin. El DTO se arma acá adentro, con la transacción abierta,
+    // así el canon usa el costo del festival sin problemas de lazy loading
+    @Override
+    @Transactional(readOnly = true)
+    public List<UnidadRespuestaDTO> buscar(Integer festivalId, TipoUnidad tipo, BigDecimal superficieMin, String nombre) {
+        if (superficieMin != null && superficieMin.signum() < 0) {
+            throw new ValidacionException("superficieMin", "La superficie mínima no puede ser negativa");
+        }
+        // El tipo no es una columna: se sabe por la subclase (herencia JOINED). La consulta compara TYPE(u) con la clase
+        Class<? extends UnidadDeVenta> clase = tipo == null ? null : switch (tipo) {
+            case FOOD_TRUCK -> FoodTruck.class;
+            case PUESTO_DESARMABLE -> PuestoDesarmable.class;
+        };
+        String texto = (nombre == null || nombre.isBlank()) ? null : nombre.trim();
+        return unidadDeVentaRepository.buscar(festivalId, clase, superficieMin, texto).stream()
+                .map(UnidadRespuestaDTO::de)
+                .toList();
+    }
+
 }
