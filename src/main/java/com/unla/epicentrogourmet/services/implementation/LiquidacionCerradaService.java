@@ -2,7 +2,10 @@ package com.unla.epicentrogourmet.services.implementation;
 
 import java.util.List;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -56,6 +59,24 @@ public class LiquidacionCerradaService implements ILiquidacionCerradaService {
                 .stream()
                 .map(this::aDTO)
                 .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<LiquidacionHaberesDTO> buscarDeLaUnidad(String username, Integer empleadoId,
+                                                        LocalDate desde, LocalDate hasta, String puesto,
+                                                        Pageable pageable) {
+        if (desde != null && hasta != null && desde.isAfter(hasta)) {
+            throw new ValidacionException(null, "La fecha desde no puede ser posterior a la fecha hasta");
+        }
+        // La unidad sale del responsable logueado: no puede ver las de otra unidad
+        UnidadDeVenta unidad = unidadDeVentaService.getDelResponsable(username);
+        // Sin filtro de puesto se busca con "", que coincide con todos
+        String puestoBuscado = puesto == null ? "" : puesto.trim();
+        // map dentro de la transacción: la sesión sigue abierta para cargar los datos LAZY al armar cada DTO
+        return liquidacionHaberesRepository
+                .buscarDeUnidad(unidad.getId(), empleadoId, desde, hasta, puestoBuscado, pageable)
+                .map(this::aDTO);
     }
 
     @Override
